@@ -101,7 +101,7 @@ def sandbox():
     from backend.service import TrustaService
     temp = tempfile.mkdtemp(prefix="trusta-sandbox-")
     service = TrustaService(Config(db_path=str(Path(temp) / "sandbox.db"), signing_key=os.urandom(32), communication_version=3,
-                                   banking_version=5, safety_profile="competition"))
+                                   banking_version=5, safety_profile="strict"))
     token = uuid.uuid4().hex
     server = create_server(service, token, 0)
     threading.Thread(target=server.serve_forever, daemon=True).start()

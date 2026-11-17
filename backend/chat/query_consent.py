@@ -1,4 +1,4 @@
-"""YELLOW queries (赛题权限表：订阅查询为黄色——执行前展示操作详情并获得明确确认).
+"""YELLOW queries (权限分级：订阅查询为黄色——执行前展示操作详情并获得明确确认).
 
 Subscriptions and direct debits are only shown after the customer confirms the query on a card (in a conversation) or on
 the 账单与订阅 page. A confirmation covers the same customer for CONSENT_SECONDS, so a page visit right after a

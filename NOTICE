@@ -1,0 +1,16 @@
+TRUSTA
+Copyright 2026 piggyz666
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components keep their own licences:
+
+- Python dependencies listed in requirements*.txt and JavaScript dependencies
+  listed in frontend-app/package.json (bundled into frontend/dist and site-dist
+  by the build) are distributed under their respective licences.
+- LXGW WenKai web-font subsets in frontend-app/public/fonts/wenkai/ are licensed
+  under the SIL Open Font License 1.1; see frontend-app/public/fonts/wenkai/OFL.txt.
+- Inter and Instrument Serif fonts are bundled from @fontsource packages under the
+  SIL Open Font License 1.1.
+- WeIdentity and FISCO BCOS (integrations/) are separate projects by WeBank and the
+  FISCO BCOS community under their own licences; TRUSTA only talks to them as services.

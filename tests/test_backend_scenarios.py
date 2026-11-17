@@ -21,7 +21,7 @@ class BackendScenarioTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.config=Config(db_path=str(Path(self.tmp.name)/'bank.db'),signing_key=b'scenario-backend-tests',
-                           banking_version=5,communication_version=3,safety_profile='competition')
+                           banking_version=5,communication_version=3,safety_profile='strict')
         self.s=TrustaService(self.config)
         self.counter=int(time.time()//30)+1
         with patch('backend.security.banking_controls.time.time',return_value=self.counter*30):

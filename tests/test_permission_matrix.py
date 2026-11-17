@@ -1,4 +1,4 @@
-"""The declared permission tiers (backend/security/permission_matrix.py, 赛题“权限分级机制”) are what the runtime does.
+"""The declared permission tiers (backend/security/permission_matrix.py, 三级权限分级机制) are what the runtime does.
 
 Each case says something in a conversation and checks the tier of the card the system produces: GREEN shows the result
 directly, YELLOW needs a confirmation (card or query card), RED needs a confirmation plus strong verification.
@@ -15,7 +15,7 @@ def declared(operation):
 
 
 class PermissionMatrixTests(unittest.TestCase):
-    profile = "competition"
+    profile = "strict"
     setUp = tc.ChatServiceTests.setUp
     say = tc.ChatServiceTests.say
     cards = tc.ChatServiceTests.cards
@@ -71,8 +71,8 @@ class PermissionMatrixTests(unittest.TestCase):
         for op in ("TRANSFER", "SUBSCRIPTION_LIST", "SUBSCRIPTION_CANCEL", "CARD_APPLY", "CARD_REPORT_LOST", "CARD_CANCEL_LOST",
                    "CARD_PIN_RESET", "INVESTMENT_PURCHASE", "BALANCE"):
             self.assertTrue(declared(op), op)
-        self.assertEqual(declared("SUBSCRIPTION_LIST"), {"YELLOW"})  # 赛题：订阅查询为黄色
-        self.assertEqual(declared("CARD_PIN_RESET"), {"RED"})       # 赛题：密码修改为红色
+        self.assertEqual(declared("SUBSCRIPTION_LIST"), {"YELLOW"})  # 订阅查询为黄色
+        self.assertEqual(declared("CARD_PIN_RESET"), {"RED"})       # 密码修改为红色
 
 
 if __name__ == "__main__":

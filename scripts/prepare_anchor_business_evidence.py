@@ -19,7 +19,7 @@ def prepare(directory):
     keyfile=directory/'core-root.key'
     if not keyfile.exists():write_secret_atomic(keyfile,secrets.token_bytes(32),create_only=True)
     config=Config(db_path=str(directory/'business.sqlite3'),crypto_key_dir=str(directory/'agent-keys'),
-        signing_key=keyfile.read_bytes(),communication_version=3,banking_version=5,safety_profile='competition')
+        signing_key=keyfile.read_bytes(),communication_version=3,banking_version=5,safety_profile='strict')
     service=TrustaService(config)
     # Durable task selection even if the process died before exporting files.
     existing=service.db.rows('SELECT body FROM receipts')

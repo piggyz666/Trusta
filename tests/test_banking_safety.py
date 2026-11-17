@@ -19,7 +19,7 @@ class BankingSafetyTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.config=Config(db_path=str(Path(self.temp.name)/'bank.sqlite3'),signing_key=b'test-only-banking-safety-key-32-bytes',
-                           safety_profile='competition',security_operator_token='test-only-operator')
+                           safety_profile='strict',security_operator_token='test-only-operator')
         self.s=TrustaService(self.config)
 
     def action(self, amount=600):
@@ -91,7 +91,7 @@ class BankingSafetyTests(unittest.TestCase):
         old=TrustaService(old_config)
         t=old.create_task('给张三转 600 元');a=t['proposed_actions'][0]
         self.assertEqual(old.authorize(t['task_id'],'demo',digest(a),True)['status'],'COMPLETED')
-        old_config.safety_profile='competition';upgraded=TrustaService(old_config)
+        old_config.safety_profile='strict';upgraded=TrustaService(old_config)
         t=upgraded.create_task('给张三转 600 元')
         self.assertEqual(t['policy_decision']['decision'],'STRONG_AUTH')
 
@@ -212,7 +212,7 @@ class BankingSafetyTests(unittest.TestCase):
                 with urlopen(request,timeout=10) as response:return response.status,json.load(response)
             except HTTPError as exc:return exc.code,json.load(exc)
         self.assertEqual(call('/api/security/status',token='wrong')[0],403)
-        self.assertEqual(call('/api/security/status')[1]['profile'],'competition')
+        self.assertEqual(call('/api/security/status')[1]['profile'],'strict')
         status,enrollment=call('/api/security/totp/enroll',{})
         self.assertEqual(status,201)
         key=base64.b32decode(enrollment['secret']+'='*((-len(enrollment['secret']))%8))
@@ -221,10 +221,28 @@ class BankingSafetyTests(unittest.TestCase):
         self.assertEqual(call('/api/security/unlock',{'reason':'Reviewed login failures'})[1]['error'],'SECURITY_OPERATOR_REQUIRED')
         self.assertEqual(call('/api/security/unlock',{'reason':'Reviewed login failures'},operator='test-only-operator')[0],200)
 
-    def test_competition_database_cannot_silently_downgrade(self):
+    def test_strict_database_cannot_silently_downgrade(self):
         downgraded=copy.copy(self.config);downgraded.safety_profile='legacy'
         with self.assertRaisesRegex(Rejected,'SAFETY_DOWNGRADE_DENIED'):
             TrustaService(downgraded)
+
+    def test_pre_rename_competition_profile_still_means_strict(self):
+        # Before open-sourcing, "strict" was called "competition": old .env values and
+        # databases sealed with the old name must keep working, and still refuse a downgrade.
+        old=copy.copy(self.config);old.safety_profile='competition'
+        service=TrustaService(old)
+        self.assertTrue(service.safety.enabled)
+        self.assertEqual(service.safety.status('demo')['profile'],'strict')
+        with service.db.transaction() as db:
+            db.execute('UPDATE banking_safety_profile SET body=? WHERE id=1',(service.safety._pack({'profile':'competition'}),))
+        reopened=TrustaService(self.config)
+        self.assertTrue(reopened.safety.enabled)
+        downgraded=copy.copy(self.config);downgraded.safety_profile='legacy'
+        with self.assertRaisesRegex(Rejected,'SAFETY_DOWNGRADE_DENIED'):
+            TrustaService(downgraded)
+        unknown=copy.copy(self.config);unknown.safety_profile='lenient'
+        with self.assertRaisesRegex(Rejected,'INVALID_SAFETY_CONFIGURATION'):
+            TrustaService(unknown)
 
     def test_tampered_security_state_and_proof_are_rejected(self):
         self.s.safety.execution_failed('demo','BANK_WRITE_UNCERTAIN')

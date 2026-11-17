@@ -1,4 +1,4 @@
-"""WebAuthn as a strong-verification factor (赛题：红色操作须通过人脸识别、短信验证码或 U 盾等多因子认证).
+"""WebAuthn as a strong-verification factor (红色操作须通过人脸识别、短信验证码或 U 盾等多因子认证).
 
 The customer registers a platform authenticator (phone / laptop face or fingerprint unlock, Windows Hello) or a roaming
 security key (USB / NFC key, the modern U 盾). A RED action is then approved by signing a challenge that is derived from

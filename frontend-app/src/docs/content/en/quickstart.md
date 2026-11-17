@@ -27,7 +27,7 @@ The setup wizard opens right after installation. It has four steps, and the firs
 1. **Model**: choose DeepSeek and paste an API key, or choose “none” to use the rule engine.
 2. **Bank**: the local sandbox bank (default).
 3. **Access**: this computer only (default, safest).
-4. **Safety and demo**: the `competition` safety profile plus demo mode (simulated SMS codes are shown on the page).
+4. **Safety and demo**: the `strict` safety profile plus demo mode (simulated SMS codes are shown on the page).
 
 Run `python -m scripts.setup` any time to change it. See [First-run setup](#/setup).
 

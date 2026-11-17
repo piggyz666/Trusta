@@ -36,7 +36,7 @@ class Harness(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.s = TrustaService(Config(db_path=str(Path(self.tmp.name) / "a.db"), signing_key=b"automation", communication_version=3,
-                                      banking_version=5, strong_auth_secret="demo-secret", safety_profile="competition",
+                                      banking_version=5, strong_auth_secret="demo-secret", safety_profile="strict",
                                       security_operator_token="op-token"))
         self.script = {}
         self.llm = ScriptedToolClient(self.script)

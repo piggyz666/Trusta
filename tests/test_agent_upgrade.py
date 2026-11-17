@@ -12,7 +12,7 @@ from backend.domain import Rejected
 class UpgradeTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
-  self.s=TrustaService(Config(db_path=str(Path(self.tmp.name)/'bank.db'),signing_key=b'x'*32,communication_version=3,banking_version=5,safety_profile='competition'))
+  self.s=TrustaService(Config(db_path=str(Path(self.tmp.name)/'bank.db'),signing_key=b'x'*32,communication_version=3,banking_version=5,safety_profile='strict'))
   self.model=ScriptedToolClient({});self.chat=ChatService(self.s,self.model);self.session=self.chat.create_session('demo','test');self.rev=self.session['revision'];self.i=0
  def say(self,text,calls):
   self.model.script[text]=calls;self.i+=1

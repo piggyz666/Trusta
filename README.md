@@ -4,7 +4,7 @@
 
 <p align="center">可信的多智能体银行 AI 助手：一句话办理转账、账单、理财、卡片和跨场景安排，也能帮你查机票、演出；<br>AI 只能提议，每一笔资金操作都由你在确认卡上授权。</p>
 
-<p align="center"><a href="https://fintechtrusta.com">fintechtrusta.com</a></p>
+<p align="center"><a href="https://fintechtrusta.com">fintechtrusta.com</a> · <a href="LICENSE">Apache-2.0</a> · <a href="CONTRIBUTING.md">参与贡献</a></p>
 
 ---
 
@@ -33,7 +33,7 @@
 ## 为什么可信
 
 - **AI 只能提议，不能授权。** 大模型只输出候选工具调用，每个参数都要能在你的原话里找到出处，否则追问；在聊天里说“确认”不会执行任何操作。
-- **三级权限（与赛题一致）。** 绿色只读直接执行；黄色（小额转账、订阅查询与取消、虚拟卡申请等）需要你在确认卡上点确认；红色（当日累计超过 ¥1,000、新收款人、挂失与解挂、改密码、理财申购等）还要强验证：**刷脸 / 指纹 / 安全密钥**，或短信、验证器动态码。`tests/test_permission_matrix.py` 用真实对话逐级核对。
+- **三级权限。** 绿色只读直接执行；黄色（小额转账、订阅查询与取消、虚拟卡申请等）需要你在确认卡上点确认；红色（当日累计超过 ¥1,000、新收款人、挂失与解挂、改密码、理财申购等）还要强验证：**刷脸 / 指纹 / 安全密钥**，或短信、验证器动态码。`tests/test_permission_matrix.py` 用真实对话逐级核对。
 - **六 Agent 可信通信。** Agent 之间的每条消息都签名、每次交接都留证据，见下一节。
 - **反诈。** 识别“安全账户”“先解除再转账”等诈骗话术并拦截，可一键开启 24 小时转账冷静期，期间只能由银行人员核实后解除。
 - **外部文本隔离。** 转账备注、商户名等第三方文本先过注入检测，可疑内容不会进入大模型。
@@ -98,17 +98,17 @@
 python -m scripts.bank_check --config config/bank.<你的银行>.local.toml   # 逐项检查并出报告；--sandbox 可直接演示
 ```
 
-## 赛题要求对照
+## 安全能力一览
 
-| 赛题要求 | 实现 | 说明 |
+| 能力 | 实现 | 说明 |
 |---|---|---|
-| 六大场景 | 全部覆盖，另有存款、外汇、黄金、基金、贷款、信用账户与生活服务 | `python -m benchmarks.scenario_audit` 49 项闭环检查 |
-| 权限分级 | 绿 / 黄 / 红，阈值与操作范围按赛题表；红色支持刷脸、指纹、安全密钥 | [技术文档 3.3](docs/technical-design.md) |
+| 场景覆盖 | 转账、账单、理财、卡片、订阅代扣、跨场景联动，另有存款、外汇、黄金、基金、贷款、信用账户与生活服务 | `python -m benchmarks.scenario_audit` 49 项闭环检查 |
+| 权限分级 | 绿 / 黄 / 红三级；红色支持刷脸、指纹、安全密钥 | [技术文档 3.3](docs/technical-design.md) |
 | 幻觉防护 | 业务数字只来自银行；金额等参数必须出自原话；模型自由文本中的数字不展示 | [技术文档 3.1](docs/technical-design.md) |
 | 注入防御 | 输入防护、模型输出授权字段检测、他人文字隔离、3 次锁定会话 | 18 类攻击 × 5 次实测全部拦下 |
 | 操作审计 | 每轮决策链可查；审计哈希链 + 签名 Merkle 检查点；签名回执可离线验证 | [技术文档 4](docs/technical-design.md) |
 | 异常熔断 | 连续认证 / 执行失败锁定写操作；模型熔断降级规则引擎；24 小时转账冷静期 | 同上 |
-| 沙箱环境 | 不执行模型生成的代码；财务智能体可放进受限进程；内置沙箱银行 | 同上 |
+| 沙箱隔离 | 不执行模型生成的代码；财务智能体可放进受限进程；内置沙箱银行 | 同上 |
 | 意图与规划 | 模糊表达、省略上下文、隐含意图；任务 DAG；中断、撤销、人工接管 | [技术文档 3.2](docs/technical-design.md) |
 
 ## 对比评测：同一个模型，三种搭法
@@ -148,7 +148,7 @@ python -m scripts.setup                              # 配置向导：大模型�
 
 ## 技术文档
 
-系统架构图、核心算法与安全设计见 [docs/technical-design.md](docs/technical-design.md)。
+系统架构图、核心算法与安全设计见 [docs/technical-design.md](docs/technical-design.md)。权限分级的实现细节与已知风险清单见 [docs/security-assessment.md](docs/security-assessment.md)。
 
 ## 项目结构
 
@@ -177,12 +177,18 @@ python -m unittest discover -s tests   # 或 python -m pytest -q
 python -m benchmarks.scenario_audit     # 六大场景 49 项闭环检查
 ```
 
-少数测试需要未随仓库发布的原始材料（Groth16 证明资产、冻结的模型评测记录），缺少时会显示为“跳过”并写明原因，材料放入后自动运行。权限分级与赛题对照见 `tests/test_permission_matrix.py`，真实银行接入见 `tests/test_real_bank_readiness.py` 与 `tests/test_bank_check.py`。
+少数测试需要未随仓库发布的原始材料（Groth16 证明资产、冻结的模型评测记录），缺少时会显示为“跳过”并写明原因，材料放入后自动运行。权限分级见 `tests/test_permission_matrix.py`，真实银行接入见 `tests/test_real_bank_readiness.py` 与 `tests/test_bank_check.py`。
 
-## 说明
+## 项目状态
 
-本项目为金融科技大赛参赛作品，默认运行在本地虚拟银行沙箱，演示数据均为虚构；接入真实银行见上文“接入真实银行”，还需要完成银行侧授权。短信验证码在演示模式下为模拟通道（验证码显示在页面上），刷脸 / 指纹验证为真实的设备验证。`.env`、`data/` 保存密钥和数据库，已被忽略，不要提交。
+TRUSTA 最初是 2026 深圳国际金融科技大赛人工智能赛道的参赛作品，现以 Apache-2.0 许可证开源，继续作为独立项目维护。
 
-## 版权
+它默认运行在本地虚拟银行沙箱，演示数据均为虚构；接入真实银行见上文“接入真实银行”，还需要完成银行侧授权和安全评估。短信验证码在演示模式下为模拟通道（验证码显示在页面上），刷脸 / 指纹验证为真实的设备验证。已知的安全边界见 [SECURITY.md](SECURITY.md)。`.env`、`data/` 保存密钥和数据库，已被忽略，不要提交。
 
-© 2026 TRUSTA 团队。保留所有权利。本仓库公开仅用于金融科技大赛评审，以及个人阅读、学习和本地运行评估；未经书面许可，不得复制、修改、再发布、商用，或作为自己的作品参赛。详见 [LICENSE](LICENSE)。
+## 参与贡献
+
+欢迎提交 issue 和 pull request：问题反馈、银行适配器、新渠道、文档改进都很需要。开始之前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [行为准则](CODE_OF_CONDUCT.md)。发现安全漏洞请不要公开提 issue，按 [SECURITY.md](SECURITY.md) 私下报告。
+
+## 许可证
+
+[Apache License 2.0](LICENSE)。Copyright 2026 piggyz666。第三方依赖及其字体、库等各自遵循原有许可证，见 [NOTICE](NOTICE)。

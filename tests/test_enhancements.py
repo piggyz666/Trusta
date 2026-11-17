@@ -96,8 +96,8 @@ class SpendingPortfolioPayeeTests(Harness):
 
 
 class PermissionMatrixTests(Harness):
-    """The declared matrix is what Policy actually enforces (competition profile)."""
-    profile = "competition"
+    """The declared matrix is what Policy actually enforces (strict profile)."""
+    profile = "strict"
 
     def tier(self, normalized):
         task = self.s.banking.create("t", "demo", "acct-demo", normalized) if normalized["task_type"] != "TRANSFER" \

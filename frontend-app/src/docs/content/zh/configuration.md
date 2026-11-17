@@ -42,7 +42,7 @@ TRUSTA 的配置都是环境变量，保存在项目目录下的 `.env`（由[�
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
-| `TRUSTA_SAFETY_PROFILE` | `competition` | `competition` 强验证 / `legacy` |
+| `TRUSTA_SAFETY_PROFILE` | `strict` | `strict` 强验证 / `legacy`（旧名 `competition` 仍可用，等同 `strict`） |
 | `TRUSTA_DEMO_MODE` | `false`（向导默认 `true`） | 演示模式：模拟短信验证码回显、计划可快进 |
 | `TRUSTA_HIGH_RISK_CENTS` | `500000` | 单笔 ≥ 此金额为红色（¥5,000） |
 | `TRUSTA_DAILY_TRANSFER_CENTS` | `100000` | 当日累计超过此金额为红色（¥1,000） |

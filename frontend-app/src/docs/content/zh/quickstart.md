@@ -27,7 +27,7 @@ curl -fsSL https://raw.githubusercontent.com/piggyz666/Trusta/main/install.sh | 
 1. **大模型**：选 DeepSeek 并填 API Key；或者先选“不接入”，用规则引擎。
 2. **银行**：本地沙箱银行（默认）。
 3. **访问方式**：仅本机（默认，最安全）。
-4. **安全与演示**：`competition` 安全档位 + 演示模式（短信验证码会直接显示在页面上）。
+4. **安全与演示**：`strict` 安全档位 + 演示模式（短信验证码会直接显示在页面上）。
 
 以后随时可以重新运行 `python -m scripts.setup` 修改。详见[首次配置](#/setup)。
 

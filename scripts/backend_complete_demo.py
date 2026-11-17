@@ -19,7 +19,7 @@ def run():
     assets=ROOT/'data'/'zkp-dev-v1'
     with tempfile.TemporaryDirectory() as directory:
         s=TrustaService(Config(db_path=str(Path(directory)/'demo.db'),signing_key=b'isolated-full-backend-demo-root',
-                              communication_version=3,banking_version=5,safety_profile='competition',did_enabled=True,
+                              communication_version=3,banking_version=5,safety_profile='strict',did_enabled=True,
                               zkp_enabled=True,zkp_artifact_dir=str(assets),
                               zkp_manifest_sha256=hashlib.sha256((assets/'manifest.json').read_bytes()).hexdigest()))
         counter=int(time.time()//30)

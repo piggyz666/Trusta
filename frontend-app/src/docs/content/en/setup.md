@@ -39,7 +39,7 @@ It then asks whether to connect a Feishu bot, listing the open-platform steps an
 
 | Setting | Notes |
 |---|---|
-| Safety profile `competition` (default) | Strong verification: daily totals, transfer frequency, new payees and investment trades are all enforced |
+| Safety profile `strict` (default) | Strong verification: daily totals, transfer frequency, new payees and investment trades are all enforced |
 | Safety profile `legacy` | Earlier rules, kept for comparison |
 | Demo mode `true` (default) | Simulated SMS codes appear on the page's “simulated phone”; scheduled plans can be fast-forwarded |
 | Demo mode `false` | Codes are not shown |
@@ -49,7 +49,7 @@ It then asks whether to connect a Feishu bot, listing the open-platform steps an
 The wizard ends with a feature table. TRUSTA enables features based on what is actually connected and passes its checks:
 
 ```
-Model: deepseek-flash (VERIFIED)  Bank: virtual/local  Safety: competition
+Model: deepseek-flash (VERIFIED)  Bank: virtual/local  Safety: strict
 
 [Six scenarios]
   ✔ available  Transfers (name / phone / nickname / scheduled / recurring / memo)

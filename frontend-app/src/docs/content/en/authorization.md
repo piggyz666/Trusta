@@ -18,7 +18,7 @@ Any one of these requires a code:
 - **¥500** or more to a payee added in the last 24 hours.
 - Any foreign-currency transfer.
 
-Cards and other operations: unfreezing, reporting lost, cancelling a lost report, resetting a PIN, adding a payee, raising a spending limit, enabling a card control, and any amount of ¥5,000 or more are red. Under the `competition` safety profile, buying and redeeming investments are red too.
+Cards and other operations: unfreezing, reporting lost, cancelling a lost report, resetting a PIN, adding a payee, raising a spending limit, enabling a card control, and any amount of ¥5,000 or more are red. Under the `strict` safety profile, buying and redeeming investments are red too.
 
 ## Verification
 

@@ -41,7 +41,7 @@ REQUIREMENTS = {
     "channel.feishu": ("飞书机器人", "在 设置 → 飞书 填写飞书应用的 App ID / App Secret（或运行 python -m scripts.setup；"
                                     "默认长连接，无需公网；应用需开通 im:message.p2p_msg:readonly 与 im:message:send_as_bot 权限），"
                                     "重启后在 设置 → 飞书 生成绑定码绑定账户"),
-    "security.strong_auth": ("强验证（TOTP / 短信）", "TRUSTA_SAFETY_PROFILE=competition，或设置 TRUSTA_STRONG_AUTH_SECRET"),
+    "security.strong_auth": ("强验证（TOTP / 短信）", "TRUSTA_SAFETY_PROFILE=strict，或设置 TRUSTA_STRONG_AUTH_SECRET"),
 }
 BANK_TOOLS = {
     "bank.payments": {"transfer.create"}, "bank.payees": {"payee.resolve"}, "bank.payees.create": {"payee.add"},
@@ -157,7 +157,7 @@ class CapabilityRegistry:
                 "channels": {"app": True, "web": True, "feishu": have["channel.feishu"],
                              "feishu_mode": feishu_config.mode if feishu_config.enabled else None,
                              "access_mode": getattr(getattr(self.s, "access", None), "mode", "local")},
-                "safety_profile": "competition" if safety and safety.enabled else "legacy"}
+                "safety_profile": "strict" if safety and safety.enabled else "legacy"}
 
     # ---- features ------------------------------------------------------------------------------
     def prefs(self, owner):

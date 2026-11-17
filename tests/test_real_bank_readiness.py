@@ -92,7 +92,7 @@ def build(profile):
         handle.write(f'provider = "module"\nfactory = "tests.test_real_bank_readiness:create"\n'
                      f'bank_db = "{(folder + "/bank.db").replace(chr(92), "/")}"\nprofile = "{profile}"\n')
     service = TrustaService(Config(db_path=folder + "/trusta.db", signing_key=b"k" * 32, communication_version=3, banking_version=5,
-                                   safety_profile="competition", bank_config_path=config))
+                                   safety_profile="strict", bank_config_path=config))
     # Make sure nothing can lean on the local sandbox tables: they are emptied.
     with service.db.transaction() as conn:
         for table in ("cards", "subscriptions", "direct_debits", "payees", "finance_contracts", "term_deposits", "fx_wallets",

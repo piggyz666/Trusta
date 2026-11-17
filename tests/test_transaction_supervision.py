@@ -174,7 +174,7 @@ class SupervisionTests(unittest.TestCase):
         from backend.service import TrustaService
         directory=self.root/'business'
         service=TrustaService(Config(db_path=self.db.path,crypto_key_dir=str(directory/'agent-keys'),
-            signing_key=(directory/'core-root.key').read_bytes(),communication_version=3,banking_version=5,safety_profile='competition'))
+            signing_key=(directory/'core-root.key').read_bytes(),communication_version=3,banking_version=5,safety_profile='strict'))
         service.audit.append('local-operation',None,'SUPERVISION_TEST','operator',{'status':'observed'})
         worker=AnchorWorker(self.machine,self.recovery,service.anchors,'operator')
         checkpoint=worker.checkpoint_once()

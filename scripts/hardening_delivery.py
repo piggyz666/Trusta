@@ -214,7 +214,7 @@ Revolut 当前 manifest 不提供 AA、理财买赎、卡/订阅资金写能力�
 ## 仅需集中操作员完成
 见 operator-actions.md：本人本机受控导入已有测试钱包签名器；重新生成并明确批准具体部署计划，再单独批准真实业务 root Commit。第二 RPC 已完成，无需新增注册。新的模型评测需新请求/费用预算与适当独立数据。审批缺失源自既有 exact-plan 钱包边界，本报告不能替代批准；私钥/密码不发聊天。
 
-后续优先在权限到位后完成两笔链交易与独立 read-back，再用新预算测试合适 GLM/DeepSeek 的自由语言和新holdout；保留 backend current API/安全边界供 UI 产品设计。生产资金与全部 Agent OS/HSM隔离没有被本轮测试证明，不作为比赛版完成声明。
+后续优先在权限到位后完成两笔链交易与独立 read-back，再用新预算测试合适 GLM/DeepSeek 的自由语言和新holdout；保留 backend current API/安全边界供 UI 产品设计。生产资金与全部 Agent OS/HSM隔离没有被本轮测试证明，不作为完成声明。
 ''')
     # Scan actual configured secret values without logging those values.
     env=ROOT/'.env';secrets=[]

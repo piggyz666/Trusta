@@ -9,7 +9,7 @@ from backend.domain import Rejected
 
 class FinanceTests(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory();self.s=TrustaService(Config(db_path=str(Path(self.tmp.name)/'test.db'),signing_key=b'x'*32,communication_version=3,banking_version=5,safety_profile='competition'))
+  self.tmp=tempfile.TemporaryDirectory();self.s=TrustaService(Config(db_path=str(Path(self.tmp.name)/'test.db'),signing_key=b'x'*32,communication_version=3,banking_version=5,safety_profile='strict'))
   self.chat=ChatService(self.s);self.f=Finance(self.chat)
   with self.s.db.transaction() as c:c.execute("UPDATE risk_profiles SET risk_level=3 WHERE customer_id='demo'")
   self.chat.market=type('Market',(),{'view':lambda self:{'quotes':[{'symbol':'XAU','price':800.01,'snapshot':False,'stale':False,'source':'UNIT TEST FIXTURE','as_of':'test'}]}})()

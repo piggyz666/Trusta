@@ -1,0 +1,24 @@
+name: 功能建议 / Feature request
+description: 新场景、新渠道、新银行或改进建议 / New scenario, channel, bank or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题 / Problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的做法 / Proposal
+  - type: dropdown
+    id: risk
+    attributes:
+      label: 是否涉及资金写操作 / Does it move money or change account state?
+      options: [否（只读）/ No (read-only), 是 / Yes]
+  - type: textarea
+    id: safety
+    attributes:
+      label: 授权与安全考虑 / Authorisation and safety
+      description: 如果涉及写操作，它应属于绿 / 黄 / 红哪一级？如何保证仍由客户本人授权？/ Which tier should it be, and how does the customer still authorise it?

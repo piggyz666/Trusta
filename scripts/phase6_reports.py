@@ -150,7 +150,7 @@ real_bank_connected={str(bank['real_bank_connected']).lower()}；official_bank_s
 
 配置Sepolia RPC、部署合约、测试钱包/gas，经过确认与独立读回后才能把external_blockchain_verified变为true。保留失败交易的已知hash、明确不确定写，不自动重复广播新交易。
 
-取得有效第二供应商凭据，再做跨provider实测。当前模型复杂语言/图生成成功率及严格源语法接纳率仍有限；建议改善闭合输出协议与对话澄清，使用独立新gold集验证，不能用此次数据拟合后宣称泛化成功。DID/ZKP保持接口，不把未实现能力包装成比赛已完成成果。
+取得有效第二供应商凭据，再做跨provider实测。当前模型复杂语言/图生成成功率及严格源语法接纳率仍有限；建议改善闭合输出协议与对话澄清，使用独立新gold集验证，不能用此次数据拟合后宣称泛化成功。DID/ZKP保持接口，不把未实现能力包装成已完成成果。
 
 ## 指定交付索引
 

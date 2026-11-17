@@ -1,4 +1,4 @@
-"""Declarative permission tiers (赛题“权限分级机制”).
+"""Declarative permission tiers (三级权限分级机制).
 
 This table is documentation *and* a test oracle: tests/test_permission_matrix.py asserts that the
 runtime Policy engine produces exactly these tiers. Policy remains the single enforcement point; this

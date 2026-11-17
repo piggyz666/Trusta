@@ -232,7 +232,7 @@ Merkle 校验含签名 checkpoint、受信钥 pinning、实际业务事件包含
 
 **模型质量**：本轮累计请求 800/800，费用预算未耗尽但次数上限已到，不继续付费调参。GLM-4-flash 规划质量 FAILED；4.7 曾限流，新模型/更大新数据评测需要新预算授权。不要为了提升通过率放宽 Validator。DeepSeek 新多目标显式语法样本可展示，真实多轮理解/自由条件仍不具备泛化证明。
 
-**外部银行 AA/六场景写能力**：当前沙箱 manifest 缺这些能力，继续使用虚拟银行实际状态演示；未来需银行提供有授权的 Connector/Capability。生产企业开户和真实资金不在本轮授权范围。无须为比赛本轮重新开企业账户。
+**外部银行 AA/六场景写能力**：当前沙箱 manifest 缺这些能力，继续使用虚拟银行实际状态演示；未来需银行提供有授权的 Connector/Capability。生产企业开户和真实资金不在本轮授权范围。本轮无须重新开企业账户。
 ''')
     write('TRUSTA_V1_Backend_Final_Acceptance.md',f'''# TRUSTA V1 后端最终验收
 {header}

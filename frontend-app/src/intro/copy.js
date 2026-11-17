@@ -169,8 +169,8 @@ export const COPY = {
         ["文档", [["概览", "/docs.html#/overview"], ["安装", "/docs.html#/install"], ["授权等级", "/docs.html#/authorization"], ["多 Agent 签名通信", "/docs.html#/agent-communication"], ["接入真实银行", "/docs.html#/integrations"]]],
         ["链接", [["GitHub", "github"], ["更新日志", "/docs.html#/changelog"]]],
       ],
-      legal: "金融科技大赛参赛作品。默认运行在本地虚拟银行沙箱，演示数据均为虚构。",
-      rights: "© 2026 TRUSTA 团队，保留所有权利。代码公开仅供评审和学习查看，未经许可不得复制、商用或用于参赛。",
+      legal: "开源项目，Apache-2.0 许可证。默认运行在本地虚拟银行沙箱，演示数据均为虚构。",
+      rights: "© 2026 piggyz666 与 TRUSTA 贡献者。依据 Apache License 2.0 发布。",
     },
   },
 
@@ -343,8 +343,8 @@ export const COPY = {
         ["Docs", [["Overview", "/docs.html#/overview"], ["Install", "/docs.html#/install"], ["Authorisation tiers", "/docs.html#/authorization"], ["Signed agent messaging", "/docs.html#/agent-communication"], ["Connecting a real bank", "/docs.html#/integrations"]]],
         ["Links", [["GitHub", "github"], ["Changelog", "/docs.html#/changelog"]]],
       ],
-      legal: "A fintech competition entry. Runs against a local virtual bank sandbox by default; all demo data is fictional.",
-      rights: "© 2026 the TRUSTA team. All rights reserved. The code is public for evaluation and study only; no copying, commercial use or competition entry without permission.",
+      legal: "Open source under the Apache-2.0 licence. Runs against a local virtual bank sandbox by default; all demo data is fictional.",
+      rights: "© 2026 piggyz666 and TRUSTA contributors. Released under the Apache License 2.0.",
     },
   },
 };

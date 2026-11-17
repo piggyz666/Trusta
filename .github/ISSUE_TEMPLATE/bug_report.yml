@@ -1,0 +1,47 @@
+name: 问题反馈 / Bug report
+description: 功能不正常、报错或结果不对 / Something does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        安全漏洞请不要在这里提交，请按 SECURITY.md 私下报告。
+        Security vulnerabilities: please report privately (see SECURITY.md), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 你说了什么、看到了什么、期望看到什么 / What you said or did, what you saw, what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 启动方式（start.ps1 / start.sh / 一行安装）
+        2. 输入“给张三转500元”
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / Version
+      description: 提交号（git rev-parse --short HEAD）或发布版本 / Commit or release
+  - type: dropdown
+    id: env
+    attributes:
+      label: 运行环境 / Environment
+      multiple: true
+      options: [Windows, macOS, Linux, 手机 H5 / Mobile H5, 飞书 / Feishu]
+  - type: dropdown
+    id: model
+    attributes:
+      label: 大模型 / LLM
+      options: [未配置（规则引擎）/ None (rules), DeepSeek, 其他 / Other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图 / Logs or screenshots
+      description: 请删去密钥、令牌和任何真实账户信息 / Remove keys, tokens and any real account data

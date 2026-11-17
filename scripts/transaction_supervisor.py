@@ -44,7 +44,7 @@ def main():
         if (directory/'business.sqlite3').resolve()!=Path(a.db).resolve() or not (directory/'core-root.key').is_file():
             raise Rejected('TX_CHECKPOINT_CONFIGURATION_INVALID')
         service=TrustaService(Config(db_path=str(directory/'business.sqlite3'),crypto_key_dir=str(directory/'agent-keys'),
-            signing_key=(directory/'core-root.key').read_bytes(),communication_version=3,banking_version=5,safety_profile='competition'))
+            signing_key=(directory/'core-root.key').read_bytes(),communication_version=3,banking_version=5,safety_profile='strict'))
         core.checkpoints=service.checkpoints
     machine=TransactionStateMachine(db)
     worker=AnchorWorker(machine,RecoveryManager(machine,ReceiptWatcher(machine,rpc)),core,a.owner)

@@ -42,7 +42,7 @@ TRUSTA is configured with environment variables kept in `.env` in the project fo
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TRUSTA_SAFETY_PROFILE` | `competition` | `competition` strong verification / `legacy` |
+| `TRUSTA_SAFETY_PROFILE` | `strict` | `strict` strong verification / `legacy` (the old name `competition` still works and means `strict`) |
 | `TRUSTA_DEMO_MODE` | `false` (`true` in the wizard) | Demo mode: simulated SMS codes shown, plans can be fast-forwarded |
 | `TRUSTA_HIGH_RISK_CENTS` | `500000` | A single amount at or above this is red (¥5,000) |
 | `TRUSTA_DAILY_TRANSFER_CENTS` | `100000` | Daily total above this is red (¥1,000) |

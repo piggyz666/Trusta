@@ -15,7 +15,7 @@ class MaintenanceTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.config=Config(db_path=str(Path(self.tmp.name)/'bank.db'),signing_key=b'maintenance-tests',
-                           communication_version=3,banking_version=5,safety_profile='competition')
+                           communication_version=3,banking_version=5,safety_profile='strict')
         self.s=TrustaService(self.config)
 
     def test_shared_anchor_factory_no_silent_local_fallback(self):

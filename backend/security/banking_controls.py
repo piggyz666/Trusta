@@ -46,11 +46,13 @@ def hotp(secret, counter, digits=6):
 class BankingControls:
     def __init__(self, db, audit, config):
         self.db, self.audit, self.config = db, audit, config
-        if (config.safety_profile not in {"legacy", "competition"}
+        from backend.config import safety_profile_name
+        self.profile = safety_profile_name(config.safety_profile)
+        if (self.profile not in {"legacy", "strict"}
                 or any(type(n) is not int or n <= 0 for n in
                        (config.daily_transfer_limit, config.authentication_failure_limit, config.execution_failure_limit))):
             raise Rejected("INVALID_SAFETY_CONFIGURATION")
-        self.enabled = config.safety_profile == "competition"
+        self.enabled = self.profile == "strict"
         self.key = hmac.new(config.signing_key, b"banking-safety-v1", hashlib.sha256).digest()
         self.cipher = Fernet(base64.urlsafe_b64encode(self.key))
         from backend.security.webauthn import WebAuthn
@@ -61,13 +63,14 @@ class BankingControls:
             row = conn.execute("SELECT body FROM banking_safety_profile WHERE id=1").fetchone()
             if row:
                 profile = self._load(row["body"])
-                if profile != {"profile": "competition"}:
+                # Databases created before the rename record "competition"; both mean strict.
+                if profile not in ({"profile": "strict"}, {"profile": "competition"}):
                     raise Rejected("SECURITY_STATE_INVALID")
                 if not self.enabled:
                     raise Rejected("SAFETY_DOWNGRADE_DENIED")
             elif self.enabled:
-                conn.execute("INSERT INTO banking_safety_profile VALUES(1,?)", (self._pack({"profile":"competition"}),))
-                audit.append_in(conn, None, None, "BANKING_SAFETY_ENABLED", "security", {"profile":"competition"})
+                conn.execute("INSERT INTO banking_safety_profile VALUES(1,?)", (self._pack({"profile":"strict"}),))
+                audit.append_in(conn, None, None, "BANKING_SAFETY_ENABLED", "security", {"profile":"strict"})
 
     def _pack(self, body):
         return canonical({"body":body, "seal":hmac.new(self.key, canonical(body).encode(), hashlib.sha256).hexdigest()})
@@ -144,7 +147,7 @@ class BankingControls:
             state = self._user(conn, owner)
             row = conn.execute("SELECT body FROM banking_totp WHERE owner=?", (owner,)).fetchone()
             enrolled = bool(row and self._load(row["body"])["active"])
-        return {**state, "profile":self.config.safety_profile, "totp_enrolled":enrolled,
+        return {**state, "profile":self.profile, "totp_enrolled":enrolled,
                 "webauthn_credentials":self.webauthn.credentials(owner),
                 "daily_transfer_limit_minor":self.config.daily_transfer_limit, "daily_limit_currency":"CNY",
                 "daily_timezone":"Asia/Shanghai", "foreign_currency_policy":"STRONG_AUTH",

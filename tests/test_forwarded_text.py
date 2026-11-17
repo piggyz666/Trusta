@@ -26,7 +26,7 @@ class OwnWordsTests(unittest.TestCase):
 
 
 class ForwardedTextTests(unittest.TestCase):
-    profile = "competition"
+    profile = "strict"
     setUp = tc.ChatServiceTests.setUp
     say = tc.ChatServiceTests.say
     cards = tc.ChatServiceTests.cards
@@ -51,7 +51,7 @@ class ForwardedTextTests(unittest.TestCase):
 
 
 class RuleEngineTests(unittest.TestCase):
-    profile = "competition"
+    profile = "strict"
     setUp = tc.ChatServiceTests.setUp
 
     def rules(self, text):

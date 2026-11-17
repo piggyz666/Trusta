@@ -4,6 +4,16 @@ from pathlib import Path
 import secrets
 
 
+# Safety profiles: "strict" turns on strong authentication, daily limits and lockouts;
+# "legacy" is the historical Python/test profile. "competition" is the pre-open-source
+# name of "strict" and is still accepted everywhere.
+SAFETY_PROFILE_ALIASES = {"competition": "strict"}
+
+
+def safety_profile_name(value):
+    return SAFETY_PROFILE_ALIASES.get(value, value)
+
+
 @dataclass
 class Config:
     db_path: str = "data/trusta.sqlite3"
@@ -23,7 +33,7 @@ class Config:
     crypto_key_dir: str = ""
     blockchain_anchor_enabled: bool = False
     banking_version: int = 4  # Explicit historical Python profile; normal entry selects Phase 5.
-    safety_profile: str = "legacy"  # Historical Python/test profile; local entry defaults to competition.
+    safety_profile: str = "legacy"  # Historical Python/test profile; local entry defaults to strict.
     daily_transfer_limit: int = 100000  # CNY minor units; other currencies require strong authorization.
     authentication_failure_limit: int = 5
     execution_failure_limit: int = 3
@@ -69,7 +79,7 @@ class Config:
                    crypto_key_dir=os.environ.get("TRUSTA_CRYPTO_KEY_DIR", ""),
                    blockchain_anchor_enabled=os.environ.get("TRUSTA_BLOCKCHAIN_ANCHOR_ENABLED", "false").lower() == "true",
                    banking_version=int(os.environ.get("TRUSTA_BANKING_VERSION", "5")),
-                   safety_profile=os.environ.get("TRUSTA_SAFETY_PROFILE", "competition"),
+                   safety_profile=safety_profile_name(os.environ.get("TRUSTA_SAFETY_PROFILE", "strict")),
                    daily_transfer_limit=int(os.environ.get("TRUSTA_DAILY_TRANSFER_CENTS", "100000")),
                    authentication_failure_limit=int(os.environ.get("TRUSTA_AUTH_FAILURE_LIMIT", "5")),
                    execution_failure_limit=int(os.environ.get("TRUSTA_EXECUTION_FAILURE_LIMIT", "3")),

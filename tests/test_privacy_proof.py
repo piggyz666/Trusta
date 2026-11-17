@@ -22,7 +22,7 @@ class PrivacyProofTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.config=Config(db_path=str(Path(self.tmp.name)/'proof.db'),signing_key=b'privacy-proof-test-root',
-                           communication_version=3,banking_version=5,safety_profile='competition',zkp_enabled=True,
+                           communication_version=3,banking_version=5,safety_profile='strict',zkp_enabled=True,
                            zkp_artifact_dir=str(ASSETS),zkp_manifest_sha256=hashlib.sha256((ASSETS/'manifest.json').read_bytes()).hexdigest())
         self.s=TrustaService(self.config)
         self.task=self.s.create_task('给张三转 10 元')

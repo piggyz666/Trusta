@@ -16,7 +16,7 @@ def run():
     with tempfile.TemporaryDirectory() as root:
         service=TrustaService(Config(db_path=str(Path(root)/'demo.sqlite3'),
                                     signing_key=b'isolated-backend-safety-demo-only',communication_version=3,
-                                    banking_version=5,safety_profile='competition'))
+                                    banking_version=5,safety_profile='strict'))
         counter=int(time.time())//30+1
         with patch('backend.security.banking_controls.time.time',return_value=(counter-1)*30):
             enrollment=service.safety.begin_enrollment('demo')
@@ -53,7 +53,7 @@ def run():
         complete('关闭代扣dd-electric')
         complete('分析2026-09消费，找出可能的订阅，我逐项确认后取消')
         assert service.audit.verify_chain()
-        return {'mode':'ISOLATED_VIRTUAL_BANK','safety_profile':'competition','scenarios':results,
+        return {'mode':'ISOLATED_VIRTUAL_BANK','safety_profile':'strict','scenarios':results,
                 'six_scenario_smoke_passed':True,'audit_chain_verified':True,'external_bank_calls':0,
                 'llm_calls':0,'authentication':'real TOTP algorithm with explicitly controlled test clock',
                 'note':'Existing scenarios only; does not assert new card issuance, annual reporting or event triggers implemented'}

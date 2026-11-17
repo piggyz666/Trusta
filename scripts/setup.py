@@ -107,8 +107,9 @@ def wizard():
         for key in ("FEISHU_APP_ID", "FEISHU_APP_SECRET", "FEISHU_VERIFICATION_TOKEN", "FEISHU_ENCRYPT_KEY", "FEISHU_MODE"):
             updates[key] = None
     print("== 4/4 安全与演示 ==")
-    updates["TRUSTA_SAFETY_PROFILE"] = ask("安全档位 competition（强验证）/ legacy", current.get("TRUSTA_SAFETY_PROFILE", "competition"),
-                                           choices={"competition", "legacy"})
+    current_profile = {"competition": "strict"}.get(current.get("TRUSTA_SAFETY_PROFILE", "strict"), current.get("TRUSTA_SAFETY_PROFILE", "strict"))
+    updates["TRUSTA_SAFETY_PROFILE"] = ask("安全档位 strict（强验证）/ legacy", current_profile,
+                                           choices={"strict", "legacy"})
     updates["TRUSTA_DEMO_MODE"] = ask("演示模式（短信验证码回显、可快进计划）true/false", current.get("TRUSTA_DEMO_MODE", "true"),
                                       choices={"true", "false"})
     write_env(updates)

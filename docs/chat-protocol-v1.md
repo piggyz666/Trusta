@@ -134,7 +134,7 @@ Base URL 与鉴权沿用现有约定（Bearer 本地令牌、Host/Origin 校验�
 
 `POST /api/security/otp/sms` body `{ "session_id": "...", "action_id": "..." }`
 → `{ "sent_to": "138****0001", "expires_in": 300, "dev_code": "482913" }`
-`dev_code` 只在 `TRUSTA_SAFETY_PROFILE=competition` 的演示模式返回，方便评委操作；生产配置下不返回。验证码绑定 `action_hash`，一次有效。
+`dev_code` 只在 `TRUSTA_SAFETY_PROFILE=strict` 的演示模式返回，方便体验；生产配置下不返回。验证码绑定 `action_hash`，一次有效。
 
 ---
 
@@ -569,7 +569,7 @@ TRUSTA_APP_URL=http://127.0.0.1:8000/  # 红色操作卡片上“去 APP 验证�
 
 - AA 收款目前只生成收款请求汇总；项目已有的真实分账模块要求每个参与人都是 TRUSTA 注册客户，演示通讯录里的联系人不是，因此对话入口未接入。
 - 规则兜底不理解日期和周期，心愿金计划也需要模型；这些情况下会追问。
-- 模型评测集为团队自拟，不能代表评委的全部说法。
+- 模型评测集为项目自拟，不能代表真实用户的全部说法。
 
 ## 16. 可信通信可见化与工具（2026-10-21）
 

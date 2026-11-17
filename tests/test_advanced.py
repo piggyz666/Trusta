@@ -84,7 +84,7 @@ class AdvancedHTTPTests(unittest.TestCase):
   from backend.chat.service import ChatService
   from backend.chat.llm import ScriptedToolClient
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
-  self.service=TrustaService(Config(db_path=str(Path(self.tmp.name)/'http.db'),signing_key=b'test',communication_version=3,banking_version=5,safety_profile='competition'))
+  self.service=TrustaService(Config(db_path=str(Path(self.tmp.name)/'http.db'),signing_key=b'test',communication_version=3,banking_version=5,safety_profile='strict'))
   self.server=create_server(self.service,'token',0,chat_service=ChatService(self.service,ScriptedToolClient({})))
   self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start();self.addCleanup(self.stop)
   self.base=f'http://127.0.0.1:{self.server.server_port}'

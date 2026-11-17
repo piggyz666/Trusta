@@ -175,7 +175,7 @@ class ChatServiceTests(unittest.TestCase):
         return [c for c in turn["reply"]["cards"] if c["type"] == kind]
 
     def confirm_query(self, turn, approve=True):
-        """Subscription / direct-debit queries are YELLOW (赛题权限表): confirm the query card, get the held results."""
+        """Subscription / direct-debit queries are YELLOW (permission matrix): confirm the query card, get the held results."""
         card = self.cards(turn, "query_confirm")[0]
         self.assertEqual(card["risk_level"], "YELLOW")
         result = self.chat.decide_query(self.session["session_id"], "demo", card["query_id"], approve)
@@ -333,8 +333,8 @@ class ChatServiceTests(unittest.TestCase):
 
 
 class CompetitionProfileTests(ChatServiceTests):
-    """Same dialogue suite under the competition safety profile, plus TOTP strong auth."""
-    profile = "competition"
+    """Same dialogue suite under the strict safety profile, plus TOTP strong auth."""
+    profile = "strict"
 
     def enroll(self):
         stamp = int(time.time() // 30 * 30)

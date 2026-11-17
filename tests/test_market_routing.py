@@ -6,7 +6,7 @@ from tests.test_chat import call
 
 
 class MarketRoutingTests(unittest.TestCase):
-    profile = "competition"
+    profile = "strict"
     setUp = tc.ChatServiceTests.setUp
     say = tc.ChatServiceTests.say
 

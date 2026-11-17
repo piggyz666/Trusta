@@ -39,7 +39,7 @@ python -m scripts.setup --probe    # 探测连通性后显示功能表（会调�
 
 | 设置 | 说明 |
 |---|---|
-| 安全档位 `competition`（默认） | 强验证：当日累计、转账频率、新收款人、理财申赎等规则全部生效 |
+| 安全档位 `strict`（默认） | 强验证：当日累计、转账频率、新收款人、理财申赎等规则全部生效 |
 | 安全档位 `legacy` | 早期版本的规则，仅用于对比 |
 | 演示模式 `true`（默认） | 模拟短信验证码直接显示在页面的“模拟手机”里；计划任务可以快进 |
 | 演示模式 `false` | 不回显验证码 |
@@ -49,7 +49,7 @@ python -m scripts.setup --probe    # 探测连通性后显示功能表（会调�
 向导最后会显示一张功能表。TRUSTA 根据实际接入、并且探测通过的能力决定哪些功能可用：
 
 ```
-模型：deepseek-flash（VERIFIED）  银行：virtual/local  安全档位：competition
+模型：deepseek-flash（VERIFIED）  银行：virtual/local  安全档位：strict
 
 【六大场景】
   ✔ 可用  智能转账（姓名 / 手机号 / 称呼 / 定时 / 周期 / 备注）
